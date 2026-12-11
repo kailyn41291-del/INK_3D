@@ -1,0 +1,12 @@
+# 文字檔統一換行；Mac 的 .command 一定要 LF，Windows 的 .bat 一定要 CRLF，不然跑不起來
+* text=auto
+*.command text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+
+*.jpg binary
+*.png binary
+*.webp binary
+*.pdf binary
+*.exe binary
+*.dll binary

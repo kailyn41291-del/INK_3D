@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>作品裁切檢查</title>
+<style>body{background:#222;color:#ddd;font:12px sans-serif;margin:8px}div{display:inline-block;margin:4px;text-align:center;vertical-align:top}canvas{height:150px;background:#000;display:block}</style>
+<script type="importmap">{"imports":{"three":"../lib/three.module.js"}}</script>
+<script type="module">
+import { WORKS } from '../src/works-data.js';
+import { loadWork } from '../src/workimg.js';
+const files = Object.keys(WORKS);
+for (const f of files) {
+  const r = await loadWork(f, '../works/');
+  const d = document.createElement('div');
+  d.append(r.canvas, `${f} ${['整張','到裱綾','宣紙'][r.crop.ok]}`);
+  r.canvas.style.width = Math.round(150 * r.aspect) + 'px';
+  document.body.append(d);
+}
+document.title = 'done';
+</script>

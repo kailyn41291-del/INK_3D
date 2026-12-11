@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>顯卡檢查</title>
+<body style="background:#05070c;color:#d8c9a8;font:20px sans-serif;padding:40px">
+<p>這個瀏覽器用的顯卡：</p>
+<h2 id="g">…</h2>
+<p style="opacity:.7">寫 Intel／UHD／Iris＝內顯（會卡）；寫 NVIDIA／RTX＝獨顯；Mac 會寫 Apple。</p>
+<script>
+const gl = document.createElement('canvas').getContext('webgl2');
+const ext = gl && gl.getExtension('WEBGL_debug_renderer_info');
+const name = gl ? gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) : '不支援 WebGL2';
+document.getElementById('g').textContent = name;
+document.title = 'GPU=' + name;
+</script>
